@@ -1,5 +1,6 @@
 package com.chetu.Employee_Mangement_System.service;
 
+import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -17,6 +18,8 @@ public class EmployeeService {
 		return repo.save(e);
 	}
 	
-
+	public List<Employee> findAll() {
+		return repo.findAll();
+	}
 
 }
