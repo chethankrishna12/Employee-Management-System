@@ -11,32 +11,32 @@ import com.chetu.Employee_Mangement_System.repository.EmployeeRepository;
 
 @Service
 public class EmployeeService {
-	
+
 	@Autowired
 	EmployeeRepository repo;
-	
+
 	public Employee save(Employee e) {
 		return repo.save(e);
 	}
-	
+
 	public List<Employee> findAll() {
 		return repo.findAll();
 	}
-	
+
 	public Employee findById(int id) {
-		Optional<Employee> byid=repo.findById(id);
-		if(byid.isPresent()) {
+		Optional<Employee> byid = repo.findById(id);
+		if (byid.isPresent()) {
 			return byid.get();
 		}
-		return null;		
+		return null;
 	}
-	
-	public void update(int id,Employee employee) {
-		Optional<Employee> e=repo.findById(id);
-		
-		if(e.isPresent()) {
-			Employee emp=e.get();
-			
+
+	public void update(int id, Employee employee) {
+		Optional<Employee> e = repo.findById(id);
+
+		if (e.isPresent()) {
+			Employee emp = e.get();
+
 			emp.setName(employee.getName());
 			emp.setEmail(employee.getEmail());
 			emp.setMobile(employee.getMobile());
@@ -44,20 +44,21 @@ public class EmployeeService {
 			emp.setDestinaton(employee.getDestinaton());
 			emp.setDepatment(employee.getDepatment());
 			emp.setSalaray(employee.getSalaray());
-			
+
 		}
 	}
-	
+
 	public void deleteAll() {
 		repo.deleteAll();
 	}
-	
+
 	public void deleteById(int id) {
-		Optional<Employee> byid=repo.findById(id);
-		if(byid.isPresent()) {
+		Optional<Employee> byid = repo.findById(id);
+		if (byid.isPresent()) {
 			repo.deleteById(id);
+		} else {
+			throw new RuntimeException("Employee not found");
 		}
-		throw new RuntimeException("Employee not found");
 	}
 
 }
