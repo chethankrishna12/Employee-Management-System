@@ -28,9 +28,36 @@ public class EmployeeService {
 		if(byid.isPresent()) {
 			return byid.get();
 		}
-		return null;
+		return null;		
+	}
+	
+	public void update(int id,Employee employee) {
+		Optional<Employee> e=repo.findById(id);
 		
-		
+		if(e.isPresent()) {
+			Employee emp=e.get();
+			
+			emp.setName(employee.getName());
+			emp.setEmail(employee.getEmail());
+			emp.setMobile(employee.getMobile());
+			emp.setAge(employee.getAge());
+			emp.setDestinaton(employee.getDestinaton());
+			emp.setDepatment(employee.getDepatment());
+			emp.setSalaray(employee.getSalaray());
+			
+		}
+	}
+	
+	public void deleteAll() {
+		repo.deleteAll();
+	}
+	
+	public void deleteById(int id) {
+		Optional<Employee> byid=repo.findById(id);
+		if(byid.isPresent()) {
+			repo.deleteById(id);
+		}
+		throw new RuntimeException("Employee not found");
 	}
 
 }
