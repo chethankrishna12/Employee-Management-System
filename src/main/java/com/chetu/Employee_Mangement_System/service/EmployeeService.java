@@ -28,10 +28,10 @@ public class EmployeeService {
 		if (byid.isPresent()) {
 			return byid.get();
 		}
-		return null;
+		throw new RuntimeException("Employee not found");
 	}
 
-	public void update(int id, Employee employee) {
+	public Employee update(int id, Employee employee) {
 		Optional<Employee> e = repo.findById(id);
 
 		if (e.isPresent()) {
@@ -45,7 +45,9 @@ public class EmployeeService {
 			emp.setDepatment(employee.getDepatment());
 			emp.setSalaray(employee.getSalaray());
 
+			return repo.save(emp);
 		}
+		throw new RuntimeException("Employee Not Found");
 	}
 
 	public void deleteAll() {
